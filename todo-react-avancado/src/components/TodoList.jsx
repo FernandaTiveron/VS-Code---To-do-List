@@ -1,68 +1,17 @@
-import { useState } from "react"
+import { useContext } from "react";
+import { TodoContext } from "../context/TodoContext";
+import TodoItem from "./TodoItem";
 
-function TodoList() {
-  const [todos, setTodos] = useState([]) // ← PRECISA ter []
+export default function TodoList() {
+  const { filteredTodos } = useContext(TodoContext);
 
-  const [input, setInput] = useState("")
-
-  const addTodo = (e) => {
-    e.preventDefault()
-    if (!input.trim()) return
-
-    const newTodo = {
-      id: Date.now(),
-      text: input,
-      completed: false
-    }
-
-    setTodos([...todos, newTodo])
-    setInput("")
-  }
-
-  const toggleTodo = (id) => {
-    setTodos(
-      todos.map(todo =>
-        todo.id === id
-          ? { ...todo, completed: !todo.completed }
-          : todo
-      )
-    )
-  }
-
-  const removeTodo = (id) => {
-    setTodos(todos.filter(todo => todo.id !== id))
-  }
+  if (!filteredTodos.length) return <p>Nenhuma tarefa</p>;
 
   return (
-    <div>
-      <p>Total: {todos.length}</p>
-
-      <form onSubmit={addTodo}>
-        <input
-          type="text"
-          placeholder="Digite uma tarefa..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-        />
-        <button type="submit">Adicionar</button>
-      </form>
-
-      <ul>
-        {todos.map((todo) => (
-          <li key={todo.id}>
-            <span
-              onClick={() => toggleTodo(todo.id)}
-              className={todo.completed ? "completed" : ""}
-              style={{ cursor: "pointer", marginRight: "10px" }}
-            >
-              {todo.text}
-            </span>
-            <button onClick={() => removeTodo(todo.id)}>Excluir</button>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
+    <ul style={{ listStyle: "none", padding: 0 }}>
+      {filteredTodos.map((todo) => (
+        <TodoItem key={todo.id} todo={todo} />
+      ))}
+    </ul>
+  );
 }
-
-export default TodoList

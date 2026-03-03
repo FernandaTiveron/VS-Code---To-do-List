@@ -1,35 +1,28 @@
-# Todo React Avançado
+Todo List Avançado com React
+Sobre o projeto
 
-Aplicação de lista de tarefas (Todo List) desenvolvida com **React** e **Vite**, utilizando recursos avançados como Hooks, Hooks customizados, Context API e Memoization. O foco do projeto é demonstrar organização, reuso de lógica e performance.
+Esta aplicação foi desenvolvida com React com o objetivo de praticar gerenciamento de estado global, organização de componentes e otimização de performance.
 
-## Funcionalidades
+A aplicação permite criar, remover, concluir e filtrar tarefas, mantendo os dados salvos no navegador por meio do LocalStorage.
 
-- Adicionar uma nova tarefa.
-- Marcar tarefas como concluídas.
-- Remover tarefas da lista.
-- Filtrar tarefas (Todas, Concluídas, Pendentes).
+Funcionalidades
+- Adicionar novas tarefas
+- Remover tarefas
+- Marcar como concluída
+- Filtrar por: todas, concluídas ou pendentes
+- Persistência automática no navegador
 
-## Tecnologias Utilizadas
-
-- React 18
-- Vite
-- JavaScript (ES6+)
-- CSS simples para estilo
-- Hooks: `useState`, `useEffect`, `useContext`
+Conceitos aplicados
 - Context API para estado global
-- Hooks customizados para lógica reutilizável
-- Memoization com `useMemo` e `React.memo`
+- Hook customizado (useLocalStorage)
+- useMemo para otimização de cálculos
+- useCallback para evitar recriação desnecessária de funções
+- React.memo para evitar re-renderizações desnecessárias
 
-## Estrutura do Projeto
+Como executar
+  npm install
+  npm run dev
 
-- `/src/components` → Componentes como `TodoList`, `TodoItem`, `TodoForm`, `TodoFilter`.
-- `/src/context` → Contexto global para gerenciamento das tarefas.
-- `/src/hooks` → Hooks customizados, como para manipulação de localStorage.
-- `/src/App.jsx` → Componente principal.
-- `/src/main.jsx` → Ponto de entrada da aplicação.
+A aplicação será iniciada em:
 
-## Como Rodar o Projeto Localmente
-
-1. Clone o repositório:
-```bash
-git clone https://github.com/SEU_USUARIO/todo-react-avancado.git
+  http://localhost:5173

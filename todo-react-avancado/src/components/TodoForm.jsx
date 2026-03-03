@@ -1,30 +1,29 @@
 import { useState, useContext } from "react";
 import { TodoContext } from "../context/TodoContext";
 
-function TodoForm() {
+export default function TodoForm() {
   const [text, setText] = useState("");
   const { addTodo } = useContext(TodoContext);
 
-  function handleSubmit(e) {
+  const handleSubmit = (e) => {
     e.preventDefault();
-
     if (text.trim() === "") return;
-
-    addTodo(text);
+    addTodo(text.trim());
     setText("");
-  }
+  };
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form onSubmit={handleSubmit} style={{ marginBottom: "20px" }}>
       <input
         type="text"
-        placeholder="Digite uma tarefa..."
+        placeholder="Nova tarefa..."
         value={text}
         onChange={(e) => setText(e.target.value)}
+        style={{ padding: "8px", width: "60%" }}
       />
-      <button type="submit">Adicionar</button>
+      <button type="submit" style={{ padding: "8px 12px", marginLeft: "8px" }}>
+        Adicionar
+      </button>
     </form>
   );
 }
-
-export default TodoForm;

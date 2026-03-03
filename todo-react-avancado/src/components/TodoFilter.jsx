@@ -1,39 +1,29 @@
 import { useContext } from "react";
 import { TodoContext } from "../context/TodoContext";
 
-function TodoFilter() {
+export default function TodoFilter() {
   const { filter, setFilter } = useContext(TodoContext);
 
   return (
-    <div style={{ margin: "15px 0", display: "flex", gap: "10px" }}>
+    <div style={{ marginBottom: "20px", display: "flex", gap: "10px" }}>
       <button
         onClick={() => setFilter("all")}
-        style={{
-          backgroundColor: filter === "all" ? "#1d4ed8" : "#2563eb",
-        }}
+        style={{ fontWeight: filter === "all" ? "bold" : "normal" }}
       >
         Todas
       </button>
-
       <button
         onClick={() => setFilter("completed")}
-        style={{
-          backgroundColor: filter === "completed" ? "#1d4ed8" : "#2563eb",
-        }}
+        style={{ fontWeight: filter === "completed" ? "bold" : "normal" }}
       >
         Concluídas
       </button>
-
       <button
         onClick={() => setFilter("pending")}
-        style={{
-          backgroundColor: filter === "pending" ? "#1d4ed8" : "#2563eb",
-        }}
+        style={{ fontWeight: filter === "pending" ? "bold" : "normal" }}
       >
         Pendentes
       </button>
     </div>
   );
 }
-
-export default TodoFilter;
